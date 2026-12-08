@@ -136,6 +136,23 @@ Passed: 5
 
 Comprueba que un pedido VIP de 10000 centavos produce 8000 centavos, tanto en el cálculo como al procesarlo con pago inmediato.
 
+### 4.3. Sustitución de pagos (LSP)
+
+`Payment` define un contrato explícito: `pay(amount)` exige `amount > 0` y devuelve el cobro inmediato entre 0 y `amount` (0 = pago diferido). `OrderService` no comprueba tipos concretos. Para verificarlo, compila y ejecuta después de compilar la aplicación:
+
+```sh
+javac -cp out -d out -sourcepath src test/LspPaymentTest.java
+java -cp out LspPaymentTest
+```
+
+Resultado final esperado:
+
+```text
+Passed: 7
+```
+
+Comprueba que un pedido de 10000 centavos sin descuento cobra 10000 con `CreditCardPayment` y 0 con `DeferredPayment`, que ambos se almacenan con su factura y notificación, y que una implementación que viole el contrato es rechazada.
+
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
 
 ## 5. Configuración inicial de Git y GitHub

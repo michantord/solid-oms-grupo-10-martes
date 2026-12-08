@@ -1,4 +1,5 @@
+/** Pago diferido: no cobra nada ahora; el total queda pendiente. */
 public class DeferredPayment extends Payment {
-    // Deferred orders collect nothing today.
-    public long pay(long amountCents) { return 0; }
+    @Override
+    protected long collectNow(long amountCents) { return 0; }
 }
