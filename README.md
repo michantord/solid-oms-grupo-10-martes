@@ -3,12 +3,11 @@
 
 ## 1. Información del equipo
 
-- Grupo:
+- Grupo: 10 (martes)
 - Integrantes:
-  - 
-  - 
-  - 
-  - 
+  - Juan Feijoo Arpi
+  - Fernando Galindo Garrido
+  - Michelle Reyes Delgado
 
 ## 2. Objetivo
 
@@ -30,19 +29,24 @@ comportamiento funcional.
 
 | Comprobación | Resultado (PASS / FAIL) |
 |--------------|-------------------------|
-| Compilación y ejecución | |
-| Ocho pruebas de regresión originales | |
+| Compilación y ejecución | PASS |
+| Ocho pruebas de regresión originales | PASS |
 | Descuento VIP del 20 % | PASS |
-| Pago inmediato y diferido | |
-| Generación de facturas y notificaciones | |
-| Funcionamiento con un repositorio alternativo | |
+| Pago inmediato y diferido | PASS |
+| Generación de facturas y notificaciones | PASS |
+| Funcionamiento con un repositorio alternativo | PASS |
 
 ## 5. Conclusión grupal
 
-Explica brevemente cuál fue la mejora de diseño más significativa
-del proyecto y por qué.
-
-Máximo 100 palabras.
+La mejora más significativa fue que la lógica estable dejó de depender de
+detalles concretos y pasó a depender de abstracciones pequeñas.
+DiscountCalculator delega en DiscountPolicy, por lo que el descuento VIP se
+incorporó con una sola línea de registro, sin tocar el cálculo. OrderService
+recibe un OrderRepository desde el exterior, de modo que el almacenamiento se
+sustituyó en las pruebas sin modificar el procesamiento de pedidos. Junto con
+la separación de facturación y notificación, cada cambio previsible queda
+localizado en una sola clase y las ocho pruebas originales siguen pasando sin
+alterar sus resultados esperados.
 
 ## 6. Instrucciones de ejecución
 
