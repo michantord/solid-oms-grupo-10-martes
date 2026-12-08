@@ -119,6 +119,23 @@ Passed: 6
 
 Comprueba pago inmediato y diferido, almacenamiento, consulta y pedido inexistente (`null`) con el repositorio alternativo.
 
+### 4.2. Descuento VIP (OCP)
+
+`DiscountCalculator` delega el cálculo en la `DiscountPolicy` registrada para el tipo de cliente. Las políticas se registran en `DiscountPolicies`; allí se añadió VIP con un 20 %. Para comprobar los cuatro escenarios de descuento (REGULAR, PREMIUM, OTHER y VIP), compila y ejecuta después de compilar la aplicación:
+
+```sh
+javac -cp out -d out -sourcepath src test/VipDiscountTest.java
+java -cp out VipDiscountTest
+```
+
+Resultado final esperado:
+
+```text
+Passed: 5
+```
+
+Comprueba que un pedido VIP de 10000 centavos produce 8000 centavos, tanto en el cálculo como al procesarlo con pago inmediato.
+
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
 
 ## 5. Configuración inicial de Git y GitHub
