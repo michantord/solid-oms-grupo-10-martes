@@ -24,7 +24,7 @@ comportamiento funcional.
 | OCP       |                        |                       |                    |
 | LSP       |                        |                       |                    |
 | ISP       |NotificationService agrupaba sendEmail(), sendSMS() y sendPush(); EmailNotification lanzaba UnsupportedOperationException en SMS y push, y la confirmación de pedidos dependía de dos canales que no usa.|Se reemplazó por la interfaz cohesiva EmailNotifier (solo sendEmail()). EmailNotification implementa únicamente EmailNotifier y OrderNotifier, el consumidor de confirmaciones, depende solo de ella. Las interfaces de SMS y push se crearán cuando exista un canal que las implemente.|Ningún componente implementa ni depende de operaciones que no usa; los cambios en otros canales no afectan a la confirmación por correo ni a EmailNotification.|
-| DIP       |                        |                       |                    |
+| DIP       |OrderService (alto nivel) creaba y dependía directamente de MemoryOrderRepository (detalle de almacenamiento); cambiar el almacenamiento obligaba a modificar la lógica de pedidos.|Se creó la abstracción OrderRepository (save, find; find devuelve null si no existe). MemoryOrderRepository la implementa y OrderService la recibe por constructor. Main actúa como punto de composición. Se comprobó la sustitución con ListOrderRepository (test/RepositorySubstitutionTest) sin modificar OrderService.|El mecanismo de almacenamiento puede cambiarse sin tocar la lógica de negocio y OrderService puede probarse con repositorios alternativos o dobles de prueba.|
 
 ## 4. Verificación funcional
 
