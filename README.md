@@ -23,7 +23,7 @@ comportamiento funcional.
 | SRP       |OrderService contiene la lógica de generación de facturas.|Se trasladó esta responsabilidad a InvoiceGenerator.|El formato de las facturas puede cambiar sin modificar OrderService.|
 | OCP       |                        |                       |                    |
 | LSP       |                        |                       |                    |
-| ISP       |                        |                       |                    |
+| ISP       |NotificationService agrupaba sendEmail(), sendSMS() y sendPush(); EmailNotification lanzaba UnsupportedOperationException en SMS y push, y la confirmación de pedidos dependía de dos canales que no usa.|Se reemplazó por la interfaz cohesiva EmailNotifier (solo sendEmail()). EmailNotification implementa únicamente EmailNotifier y OrderNotifier, el consumidor de confirmaciones, depende solo de ella. Las interfaces de SMS y push se crearán cuando exista un canal que las implemente.|Ningún componente implementa ni depende de operaciones que no usa; los cambios en otros canales no afectan a la confirmación por correo ni a EmailNotification.|
 | DIP       |                        |                       |                    |
 
 ## 4. Verificación funcional
